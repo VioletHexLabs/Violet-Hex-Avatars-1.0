@@ -1,0 +1,35 @@
+{
+    "name": "Hannah",
+    "height_m": 1.7018,
+    "build": "Slim",
+    "style": "Anime-inspired human",
+    "units": "metres",
+    "body": {
+        "head_height": 0.235,
+        "neck_length": 0.095,
+        "shoulder_width": 0.38,
+        "chest_width": 0.31,
+        "waist_width": 0.27,
+        "hip_width": 0.36,
+        "torso_length": 0.51,
+        "upper_arm_length": 0.3,
+        "forearm_length": 0.27,
+        "upper_leg_length": 0.42,
+        "lower_leg_length": 0.41,
+        "hand_length": 0.17,
+        "foot_length": 0.24
+    },
+    "hands": {
+        "fingers_per_hand": 5,
+        "thumbs_per_hand": 1,
+        "finger_joints": 3,
+        "thumb_joints": 2,
+        "separate_fingernails": true,
+        "animation_ready": true
+    },
+    "feet": {
+        "toes_per_foot": 5,
+        "separate_toes": true
+    },
+    "skin_color": "#70452F"
+}
