@@ -20,7 +20,7 @@ class HairCustomizer:
         ]
 
         self.current_color = None
-
+        self.current_skin = "Light"
     def change_hair(self, hairstyle):
 
         if hairstyle in self.hairstyles:
@@ -39,30 +39,44 @@ class HairCustomizer:
         else:
             print("Hair color not available!")
 
+    def change_skin(self, skin):
+        self.current_skin = skin
+        print(f"Hannah's skin is now: {self.current_skin}")
     def show_hair(self):
         print("Hannah's current hairstyle:", self.current_hair)
         print("Hannah's current hair color:", self.current_color)
-
+        print(f"Hannah's current skin color: {self.current_skin}")
 
     def save_appearance(self):
 
         appearance = {
             "character": "Hannah",
             "hairstyle": self.current_hair,
-            "hair_color": self.current_color
-        }
+            "hair_color": self.current_color,
+            "skin_color": self.current_skin}
 
         with open("hannah_hair.json", "w") as file:
             json.dump(appearance, file, indent=4)
 
         print("Hannah's appearance saved!")
 
+        print("Hannah's appearance saved!")
+
+    def load_appearance(self):
+
+        try:
+            with open("hannah_hair.json", "r") as file:
+                appearance = json.load(file)
+
+            self.current_hair = appearance["hairstyle"]
+            self.current_color = appearance["hair_color"]
+            self.current_skin = appearance["skin_color"]
+            print("Hannah's saved appearance loaded!")
+
+        except FileNotFoundError:
+            print("No saved appearance found. Using defaults.")
 
 
 hannah_hair = HairCustomizer()
-hannah_hair.change_hair("Long Black")
-hannah_hair.change_color("White")
+hannah_hair.load_appearance()
 hannah_hair.show_hair()
-hannah_hair.save_appearance()
-
-
